@@ -1,11 +1,10 @@
-const CACHE_NAME = 'eye-comfort-v8';
-// Phonon 31M English voice (~35 MB voice model) is NOT precached here. It
-// downloads on first English TTS use from Hugging Face and is then cached
-// by the Phonon runtime in its own Cache API bucket ('phonon-tts-v1') —
-// never re-downloaded on open. Cross-origin requests pass through this
-// worker untouched (see the fetch handler), so the runtime owns that cache.
-// The vendored Phonon runtime files (./vendor/phonon-tts/) are same-origin
-// and are cached on first fetch by the fetch handler below.
+const CACHE_NAME = 'eye-comfort-v9';
+// nano-edge-tts English voice (af_heart): the vendored runtime + voice
+// style (./vendor/nano-tts/) are precached below. The ONNX models download
+// on first English TTS use from Hugging Face and are then cached by the
+// nano runtime in its own Cache API bucket ('nano-tts-v1') — never
+// re-downloaded on open. Cross-origin requests pass through this worker
+// untouched (see the fetch handler), so the runtime owns that cache.
 const APP_SHELL = [
   './',
   './index.html',
@@ -19,6 +18,8 @@ const APP_SHELL = [
   './assets/eye-exercise-5.webp',
   './assets/eye-exercise-6.webp',
   './assets/eye-exercise-7.webp',
+  './vendor/nano-tts/nano-tts.js',
+  './vendor/nano-tts/af_heart.bin',
 ];
 
 self.addEventListener('install', event => {
